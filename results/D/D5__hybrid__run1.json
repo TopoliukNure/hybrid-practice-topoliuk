@@ -3,121 +3,93 @@
  "pipeline": "hybrid",
  "run": 1,
  "model": "qwen2.5:3b",
- "timestamp": "2026-12-14T18:23:01",
- "answer": null,
+ "timestamp": "2026-12-14T19:01:06",
+ "answer": {
+  "status": "optimal",
+  "solution": {
+   "Yaryna": 5,
+   "Zakhar": 4,
+   "Ilko": 3,
+   "Kyrylo": 6,
+   "Lada": 2,
+   "Marko": 1
+  },
+  "objective": 0
+ },
  "trace": {
   "attempts": [
    {
     "ir": {
      "variables": {
-      "Yaryna": [
+      "yaryna": [
        1,
        6
       ],
-      "Zakhar": [
+      "zakhar": [
        1,
        6
       ],
-      "Ilko": [
+      "ilko": [
        1,
        6
       ],
-      "Kyrylo": [
+      "kyrylo": [
        1,
        6
       ],
-      "Lada": [
-       1,
+      "lada": [
+       2,
        6
       ],
-      "Marko": [
+      "marko": [
        1,
        6
       ]
      },
      "constraints": [
-      "Kyrylo > Lada",
-      "Yaryna + 1 < Zakhar < Yaryna + 1",
-      "Ilko + 2 < Marko < Ilko + 2",
-      "Zakhar < Yaryna",
-      "Marko < Ilko",
-      "Lada = 2"
+      "kyrylo == 6",
+      "abs(zakhar - yaryna) == 1",
+      "abs(ilko - marko) == 2",
+      "zakhar < yaryna",
+      "marko < ilko",
+      "lada == 2"
      ],
      "all_different": [
       [
-       "Yaryna",
-       "Zakhar",
-       "Ilko",
-       "Kyrylo",
-       "Lada",
-       "Marko"
+       "yaryna",
+       "zakhar",
+       "ilko",
+       "kyrylo",
+       "lada",
+       "marko"
       ]
-     ]
-    },
-    "raw": "{\n  \"variables\": {\n    \"Yaryna\": [1, 6],\n    \"Zakhar\": [1, 6],\n    \"Ilko\": [1, 6],\n    \"Kyrylo\": [1, 6],\n    \"Lada\": [1, 6],\n    \"Marko\": [1, 6]\n  },\n  \"constraints\": [\n    \"Kyrylo > Lada\",\n    \"Yaryna + 1 < Zakhar < Yaryna + 1\",\n    \"Ilko + 2 < Marko < Ilko + 2\",\n    \"Zakhar < Yaryna\",\n    \"Marko < Ilko\",\n    \"Lada = 2\"\n  ],\n  \"all_different\": [\n    [\"Yaryna\", \"Zakhar\", \"Ilko\", \"Kyrylo\", \"Lada\", \"Marko\"]\n  ]\n}",
-    "errors": [
-     "constraints[5]: invalid syntax (<unknown>, line 1)"
-    ]
-   },
-   {
-    "ir": {
-     "variables": {
-      "Yaryna": [
-       1,
-       6
-      ],
-      "Zakhar": [
-       1,
-       6
-      ],
-      "Ilko": [
-       1,
-       6
-      ],
-      "Kyrylo": [
-       1,
-       6
-      ],
-      "Lada": [
-       1,
-       6
-      ],
-      "Marko": [
-       1,
-       6
-      ]
-     },
-     "constraints": [
-      "Kyrylo = 6",
-      "(Yaryna - Zakhar) = 1",
-      "(Ilko - Marko) = 2",
-      "Zakhar < Yaryna",
-      "Marko < Ilko",
-      "Lada = 2"
      ],
-     "all_different": [
-      [
-       "Yaryna",
-       "Zakhar",
-       "Ilko",
-       "Kyrylo",
-       "Lada",
-       "Marko"
-      ]
-     ]
+     "objective": {
+      "minimize": "0"
+     }
     },
-    "raw": "{\n  \"variables\": {\n    \"Yaryna\": [1, 6],\n    \"Zakhar\": [1, 6],\n    \"Ilko\": [1, 6],\n    \"Kyrylo\": [1, 6],\n    \"Lada\": [1, 6],\n    \"Marko\": [1, 6]\n  },\n  \"constraints\": [\n    \"Kyrylo = 6\",\n    \"(Yaryna - Zakhar) = 1\",\n    \"(Ilko - Marko) = 2\",\n    \"Zakhar < Yaryna\",\n    \"Marko < Ilko\",\n    \"Lada = 2\"\n  ],\n  \"all_different\": [\n    [\"Yaryna\", \"Zakhar\", \"Ilko\", \"Kyrylo\", \"Lada\", \"Marko\"]\n  ]\n}",
-    "errors": [
-     "constraints[0]: invalid syntax (<unknown>, line 1)",
-     "constraints[1]: invalid syntax (<unknown>, line 1)",
-     "constraints[2]: invalid syntax (<unknown>, line 1)",
-     "constraints[5]: invalid syntax (<unknown>, line 1)"
-    ]
+    "raw": "{\"variables\":{\"yaryna\": [1, 6], \"zakhar\": [1, 6], \"ilko\": [1, 6], \"kyrylo\": [1, 6], \"lada\": [2, 6], \"marko\": [1, 6]}, \"constraints\": [\"kyrylo == 6\", \"abs(zakhar - yaryna) == 1\", \"abs(ilko - marko) == 2\", \"zakhar < yaryna\", \"marko < ilko\", \"lada == 2\"], \"all_different\": [[\"yaryna\", \"zakhar\", \"ilko\", \"kyrylo\", \"lada\", \"marko\"]], \"objective\": {\"minimize\": \"0\"}}",
+    "errors": []
    }
-  ]
+  ],
+  "solver": {
+   "status": "optimal",
+   "n_solutions": 1,
+   "objective": 0,
+   "first_solution": {
+    "yaryna": 5,
+    "zakhar": 4,
+    "ilko": 3,
+    "kyrylo": 6,
+    "lada": 2,
+    "marko": 1
+   }
+  },
+  "presentation": {
+   "mode": "direct"
+  }
  },
- "error": "HybridError: invalid IR: constraints[0]: invalid syntax (<unknown>, line 1); constraints[1]: invalid syntax (<unknown>, line 1); constraints[2]: invalid syntax (<unknown>, line 1); constraints[5]: invalid syntax (<unknown>, line 1)",
- "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Documents\\Codex\\2026-12-04\\files-mentioned-by-the-user-1\\Hybrid_AI_Practical\\hybrid-practice\\src\\run.py\", line 41, in run_one\n    out = PIPELINES[name].solve(problem)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Documents\\Codex\\2026-12-04\\files-mentioned-by-the-user-1\\Hybrid_AI_Practical\\hybrid-practice\\src\\hybrid.py\", line 227, in solve\n    raise HybridError(\"invalid IR: \" + \"; \".join(errors), trace)\nhybrid.HybridError: invalid IR: constraints[0]: invalid syntax (<unknown>, line 1); constraints[1]: invalid syntax (<unknown>, line 1); constraints[2]: invalid syntax (<unknown>, line 1); constraints[5]: invalid syntax (<unknown>, line 1)\n",
- "seconds": 32.1,
- "llm_calls": 2
+ "error": null,
+ "seconds": 16.7,
+ "llm_calls": 1
 }

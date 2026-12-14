@@ -17,7 +17,7 @@ PROMPT = """Solve the following puzzle.
 
 {text}
 
-First reason step by step in the "reasoning" field. Check every condition against your candidate solution.
+Use one short sentence in "reasoning" (at most 35 words). Put the answer in JSON immediately.\nDo not enumerate cases, repeat clues, or print a search log.
 Then decide the status:
 - "unique"   if exactly one solution satisfies all conditions;
 - "multiple" if more than one solution satisfies all conditions;
@@ -34,4 +34,6 @@ def solve(problem: dict) -> dict:
     """Returns {"answer": <Answer as dict>, "trace": <anything useful for your analysis>}."""
     prompt = PROMPT.format(text=problem["text"], answer_format=problem["answer_format"])
     parsed, raw = llm.ask_json(prompt, ReasonedAnswer, system=SYSTEM)
-    return {"answer": parsed.to_answer().model_dump(), "trace": {"reasoning": parsed.reasoning}}
+    answer = parsed.to_answer()
+    return {"answer": answer.model_dump(), "trace": {"reasoning": parsed.reasoning,
+                                                      "reported_objective": parsed.objective}}

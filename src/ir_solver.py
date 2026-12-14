@@ -110,7 +110,7 @@ def build(ir):
         cons.append(z3.Distinct(*[zv[g] for g in grp]))
     conv = _Conv(zv)
     for c in ir.get("constraints", []):
-        cons.append(_as_bool(conv(ast.parse(c, mode="eval"))))
+        cons.append(_as_bool(conv(ast.parse(c.strip(), mode="eval"))))
     return zv, cons, conv
 
 
@@ -122,7 +122,7 @@ def solve(ir, limit=10):
         (sense, expr), = obj.items()
         o = z3.Optimize()
         o.add(*cons)
-        e = _as_int(conv(ast.parse(expr, mode="eval")))
+        e = _as_int(conv(ast.parse(expr.strip(), mode="eval")))
         h = o.maximize(e) if sense == "maximize" else o.minimize(e)
         if not _is_sat(o):
             return {"status": "none", "solutions": []}

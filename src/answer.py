@@ -32,4 +32,4 @@ class ReasonedAnswer(BaseModel):
     objective: Optional[int] = None
 
     def to_answer(self) -> Answer:
-        return Answer(status=self.status, solution=self.solution, objective=self.objective)
+        return Answer(status=self.status, solution=self.solution, objective=self.objective if self.status == "optimal" else None)

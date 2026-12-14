@@ -3,7 +3,7 @@
  "pipeline": "hybrid",
  "run": 2,
  "model": "qwen2.5:3b",
- "timestamp": "2026-12-14T17:47:57",
+ "timestamp": "2026-12-14T18:33:52",
  "answer": {
   "status": "none",
   "solution": {},
@@ -14,112 +14,39 @@
    {
     "ir": {
      "variables": {
-      "Alla": [
+      "alla": [
        0,
        1
-      ],
-      "Bohdan": [
-       0,
-       1
-      ],
-      "Vitalii": [
-       0,
-       1
-      ],
-      "Hanna": [
-       0,
-       1
-      ],
-      "Dariia": [
-       0,
-       1
-      ],
-      "camera": [
-       0,
-       1
-      ],
-      "radio": [
-       0,
-       1
-      ]
-     },
-     "constraints": [
-      "Alla > Vitalii",
-      "Bohdan < Hanna",
-      "Vitalii == (Alla || Dariia)",
-      "Hanna == 2",
-      "Dariia != Vitalii"
-     ],
-     "all_different": [
-      [
-       "Alla",
-       "Bohdan",
-       "Vitalii",
-       "Hanna",
-       "Dariia"
-      ]
-     ]
-    },
-    "raw": "{\n  \"variables\": {\n    \"Alla\": [0, 1],\n    \"Bohdan\": [0, 1],\n    \"Vitalii\": [0, 1],\n    \"Hanna\": [0, 1],\n    \"Dariia\": [0, 1],\n    \"camera\": [0, 1],\n    \"radio\": [0, 1]\n  },\n  \"constraints\": [\n    \"Alla > Vitalii\",\n    \"Bohdan < Hanna\",\n    \"Vitalii == (Alla || Dariia)\",\n    \"Hanna == 2\",\n    \"Dariia != Vitalii\"\n  ],\n  \"all_different\": [\n    [\"Alla\", \"Bohdan\", \"Vitalii\", \"Hanna\", \"Dariia\"]\n  ]\n}",
-    "errors": [
-     "constraints[2]: invalid syntax (<unknown>, line 1)"
-    ]
-   },
-   {
-    "ir": {
-     "variables": {
-      "all_a": [
-       1,
-       5
       ],
       "bohdan": [
-       1,
-       5
+       0,
+       1
       ],
       "vitalii": [
-       1,
-       5
+       0,
+       1
       ],
       "hanna": [
-       1,
-       5
+       0,
+       1
       ],
       "dariia": [
-       1,
-       5
+       0,
+       1
       ]
      },
      "constraints": [
-      "all_a != bohdan",
-      "all_a != vitalii",
-      "all_a != hanna",
-      "all_a != dariia",
-      "bohdan != hanna",
-      "vitalii != hanna",
-      "vitalii != dariia",
-      "hanna != dariia",
-      "all_a != vitalii",
-      "all_a != dariia",
-      "bohdan != vitalii",
-      "bohdan != dariia",
-      "vitalii != dariia",
-      "all_a == 1",
-      "bohdan == 1",
-      "vitalii == 1",
+      "alla + vitalii == 1",
+      "bohdan + hanna == 0",
+      "alla + dariia + vitalii == 1",
       "hanna == 0",
-      "dariia == 0"
+      "dariia - vitalii == 1"
      ],
-     "all_different": [
-      [
-       "all_a",
-       "bohdan",
-       "vitalii",
-       "hanna",
-       "dariia"
-      ]
-     ]
+     "objective": {
+      "maximize": "alla + bohdan + vitalii + hanna + dariia"
+     }
     },
-    "raw": "{\n  \"variables\": {\n    \"all_a\": [1, 5],\n    \"bohdan\": [1, 5],\n    \"vitalii\": [1, 5],\n    \"hanna\": [1, 5],\n    \"dariia\": [1, 5]\n  },\n  \"constraints\": [\n    \"all_a != bohdan\",\n    \"all_a != vitalii\",\n    \"all_a != hanna\",\n    \"all_a != dariia\",\n    \"bohdan != hanna\",\n    \"vitalii != hanna\",\n    \"vitalii != dariia\",\n    \"hanna != dariia\",\n    \"all_a != vitalii\",\n    \"all_a != dariia\",\n    \"bohdan != vitalii\",\n    \"bohdan != dariia\",\n    \"vitalii != dariia\",\n    \"all_a == 1\",\n    \"bohdan == 1\",\n    \"vitalii == 1\",\n    \"hanna == 0\",\n    \"dariia == 0\"\n  ],\n  \"all_different\": [\n    [\"all_a\", \"bohdan\", \"vitalii\", \"hanna\", \"dariia\"]\n  ]\n}",
+    "raw": "{\"variables\":{\"alla\": [0,1],\"bohdan\": [0,1],\"vitalii\": [0,1],\"hanna\": [0,1],\"dariia\": [0,1]}, \"constraints\": [\"alla + vitalii == 1\", \"bohdan + hanna == 0\", \"alla + dariia + vitalii == 1\", \"hanna == 0\", \"dariia - vitalii == 1\"], \"objective\": {\"maximize\": \"alla + bohdan + vitalii + hanna + dariia\"}}",
     "errors": []
    }
   ],
@@ -131,6 +58,6 @@
   }
  },
  "error": null,
- "seconds": 38.9,
- "llm_calls": 2
+ "seconds": 10.4,
+ "llm_calls": 1
 }
