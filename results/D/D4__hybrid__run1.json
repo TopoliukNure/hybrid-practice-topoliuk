@@ -1,0 +1,77 @@
+{
+ "problem": "D4",
+ "pipeline": "hybrid",
+ "run": 1,
+ "model": "qwen2.5:3b",
+ "timestamp": "2026-12-14T18:21:46",
+ "answer": {
+  "status": "multiple",
+  "solution": {
+   "Dictionary": 1,
+   "Atlas": 2,
+   "Novel": 3,
+   "Cookbook": 4
+  },
+  "objective": null
+ },
+ "trace": {
+  "attempts": [
+   {
+    "ir": {
+     "variables": {
+      "dictionary": [
+       1,
+       4
+      ],
+      "atlas": [
+       1,
+       4
+      ],
+      "novel": [
+       1,
+       4
+      ],
+      "cookbook": [
+       1,
+       4
+      ]
+     },
+     "constraints": [
+      "atlas != 1",
+      "atlas != 4",
+      "novel > dictionary",
+      "cookbook != atlas",
+      "atlas < novel"
+     ],
+     "all_different": [
+      [
+       "dictionary",
+       "atlas",
+       "novel",
+       "cookbook"
+      ]
+     ]
+    },
+    "raw": "{\n  \"variables\": {\n    \"dictionary\": [1, 4],\n    \"atlas\": [1, 4],\n    \"novel\": [1, 4],\n    \"cookbook\": [1, 4]\n  },\n  \"constraints\": [\n    \"atlas != 1\",\n    \"atlas != 4\",\n    \"novel > dictionary\",\n    \"cookbook != atlas\",\n    \"atlas < novel\"\n  ],\n  \"all_different\": [\n    [\"dictionary\", \"atlas\", \"novel\", \"cookbook\"]\n  ]\n}",
+    "errors": []
+   }
+  ],
+  "solver": {
+   "status": "multiple",
+   "n_solutions": 2,
+   "objective": null,
+   "first_solution": {
+    "dictionary": 1,
+    "atlas": 2,
+    "novel": 3,
+    "cookbook": 4
+   }
+  },
+  "presentation": {
+   "mode": "direct"
+  }
+ },
+ "error": null,
+ "seconds": 13.0,
+ "llm_calls": 1
+}

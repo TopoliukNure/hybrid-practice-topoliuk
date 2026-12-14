@@ -1,0 +1,112 @@
+{
+ "problem": "DEMO1",
+ "pipeline": "hybrid",
+ "run": 1,
+ "model": "qwen2.5:3b",
+ "timestamp": "2026-12-14T17:40:39",
+ "answer": {
+  "status": "optimal",
+  "solution": {
+   "Intercity": 1,
+   "Regional": 1,
+   "Express": 1
+  },
+  "objective": 3
+ },
+ "trace": {
+  "attempts": [
+   {
+    "ir": {
+     "variables": {
+      "intercity": [
+       1,
+       2,
+       3
+      ],
+      "regional": [
+       1,
+       2,
+       3
+      ],
+      "express": [
+       1,
+       2,
+       3
+      ]
+     },
+     "all_different": [
+      [
+       "intercity"
+      ],
+      [
+       "regional"
+      ],
+      [
+       "express"
+      ]
+     ],
+     "objective": {
+      "minimize": "intercity + regional + express"
+     }
+    },
+    "raw": "{\n  \"variables\": {\n    \"intercity\": [1, 2, 3],\n    \"regional\": [1, 2, 3],\n    \"express\": [1, 2, 3]\n  },\n  \"all_different\": [\n    [\"intercity\"],\n    [\"regional\"],\n    [\"express\"]\n  ],\n  \"objective\": {\n    \"minimize\": \"intercity + regional + express\"\n  }\n}",
+    "errors": [
+     "intercity: expected an ascending integer interval or a non-empty integer values list",
+     "regional: expected an ascending integer interval or a non-empty integer values list",
+     "express: expected an ascending integer interval or a non-empty integer values list"
+    ]
+   },
+   {
+    "ir": {
+     "variables": {
+      "intercity": [
+       1,
+       3
+      ],
+      "regional": [
+       1,
+       3
+      ],
+      "express": [
+       1,
+       3
+      ]
+     },
+     "all_different": [
+      [
+       "intercity"
+      ],
+      [
+       "regional"
+      ],
+      [
+       "express"
+      ]
+     ],
+     "objective": {
+      "minimize": "intercity + regional + express"
+     }
+    },
+    "raw": "{\n  \"variables\": {\n    \"intercity\": [1, 3],\n    \"regional\": [1, 3],\n    \"express\": [1, 3]\n  },\n  \"all_different\": [\n    [\"intercity\"],\n    [\"regional\"],\n    [\"express\"]\n  ],\n  \"objective\": {\n    \"minimize\": \"intercity + regional + express\"\n  }\n}",
+    "errors": []
+   }
+  ],
+  "solver": {
+   "status": "optimal",
+   "n_solutions": 1,
+   "objective": 3,
+   "first_solution": {
+    "intercity": 1,
+    "regional": 1,
+    "express": 1
+   }
+  },
+  "presentation": {
+   "mode": "model",
+   "raw": "{\n  \"solution\": {\n    \"Intercity\": 1,\n    \"Regional\": 1,\n    \"Express\": 1\n  }\n}"
+  }
+ },
+ "error": null,
+ "seconds": 21.8,
+ "llm_calls": 3
+}

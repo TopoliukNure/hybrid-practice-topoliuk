@@ -90,7 +90,7 @@ class _Conv:
         return z3.And(*parts) if len(parts) > 1 else parts[0]
 
     def _Call(self, n):
-        if isinstance(n.func, ast.Name) and n.func.id == "abs" and len(n.args) == 1:
+        if isinstance(n.func, ast.Name) and n.func.id == "abs" and len(n.args) == 1 and not n.keywords:
             x = _as_int(self(n.args[0]))
             return z3.If(x >= 0, x, -x)
         raise ValueError("only abs() is allowed")
@@ -124,7 +124,7 @@ def solve(ir, limit=10):
         o.add(*cons)
         e = _as_int(conv(ast.parse(expr, mode="eval")))
         h = o.maximize(e) if sense == "maximize" else o.minimize(e)
-        if o.check() != z3.sat:
+        if not _is_sat(o):
             return {"status": "none", "solutions": []}
         m = o.model()
         best = m.eval(e).as_long()
@@ -138,9 +138,16 @@ def solve(ir, limit=10):
     return {"status": st, "solutions": sols}
 
 
+def _is_sat(solver):
+    result = solver.check()
+    if result == z3.unknown:
+        raise ValueError(f"Z3 could not determine satisfiability: {solver.reason_unknown()}")
+    return result == z3.sat
+
+
 def _enum(s, zv, limit):
     out = []
-    while len(out) < limit and s.check() == z3.sat:
+    while len(out) < limit and _is_sat(s):
         m = s.model()
         sol = {k: m.eval(v, model_completion=True).as_long() for k, v in zv.items()}
         out.append(sol)

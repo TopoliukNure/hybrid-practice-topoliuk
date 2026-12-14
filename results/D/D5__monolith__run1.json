@@ -1,0 +1,25 @@
+{
+ "problem": "D5",
+ "pipeline": "monolith",
+ "run": 1,
+ "model": "qwen2.5:3b",
+ "timestamp": "2026-12-14T18:22:09",
+ "answer": {
+  "status": "unique",
+  "solution": {
+   "Yaryna": 3,
+   "Zakhar": 4,
+   "Ilko": 5,
+   "Kyrylo": 6,
+   "Lada": 2,
+   "Marko": 1
+  },
+  "objective": 1
+ },
+ "trace": {
+  "reasoning": "Given the conditions, let's deduce the order of the students step by step. First, Kyrylo is at the right end, so position 6. Lada is second from the left, so she is in position 2. Since Marko is to the left of Ilko, and there are exactly two people between Ilko and Marko, we can deduce that Ilko and Marko must be in positions 4 and 5. Given that Zakhar is to the left of Yaryna and there is exactly one person between Yaryna and Zakhar, we can place Yaryna and Zakhar in positions 3 and 4. Finally, Kyrylo is in position 6, and since there is exactly one person between Yaryna and Zakhar, the only place left for Ilko is position 5. This leaves position 1 for Marko and position 2 for Lada. The order is: {Yaryna: 3, Zakhar: 4, Ilko: 5, Kyrylo: 6, Lada: 2, Marko: 1}. This satisfies all conditions."
+ },
+ "error": null,
+ "seconds": 26.0,
+ "llm_calls": 1
+}
